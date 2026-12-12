@@ -1,0 +1,6 @@
+Client: We need checkout changes and payment notifications.
+Consultant: Which payment provider is in use?
+Client: Stripe and PayPal may both be needed.
+Consultant: Do you need custom payment fields or only the existing gateway settings?
+Client: Start with existing gateways, but we need email and order notifications.
+Consultant: We should test failed payments and successful refunds.

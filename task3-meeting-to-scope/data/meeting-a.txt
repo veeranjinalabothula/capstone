@@ -1,0 +1,6 @@
+Client: Our website search is not helping customers find listings quickly.
+Consultant: What matters most?
+Client: We need category and location filters, better mobile search, and maybe AI search.
+Consultant: Can customers filter by listing attributes?
+Client: Yes, we want price range and listing type. We will confirm the exact fields.
+Consultant: Delivery should be in six weeks.

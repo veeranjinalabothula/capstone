@@ -1,0 +1,6 @@
+Client: The launch date is moved forward to four weeks.
+Consultant: Which original requirements change?
+Client: Keep the location filter but remove the category filter. Add an additional price-filter feature.
+Consultant: Does mobile search remain a requirement?
+Client: Yes, mobile search stays. Add a new brand filter if possible.
+Client: The brand filter is outside the agreed scope until we approve the estimate.
