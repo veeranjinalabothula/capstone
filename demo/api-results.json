@@ -1,0 +1,328 @@
+{
+  "knowledge_health": {
+    "status": "ok",
+    "articles": 4,
+    "open_escalations": 2,
+    "time": "2026-12-12T14:48:05.642952+00:00"
+  },
+  "knowledge_query": {
+    "answer": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting. Open Settings, then Website, then Search. Existing product search supports category, location, and custom attribute filters when those fields are enabled. Advanced semantic AI search requires a custom integration.",
+    "status": "answered",
+    "sources": [
+      {
+        "title": "Configure website search and filters",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/search",
+        "relevance": 0.7,
+        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting."
+      }
+    ],
+    "images": [
+      {
+        "url": "/images/search-settings.png",
+        "description": "Screenshot showing the Search section with searchable fields and filter controls"
+      }
+    ],
+    "confidence": 0.7,
+    "needs_human": false,
+    "escalation_id": null
+  },
+  "unknown_query": {
+    "answer": "I do not have enough evidence in the knowledge base to answer this reliably.",
+    "status": "insufficient_evidence",
+    "sources": [],
+    "images": [],
+    "confidence": 0.0,
+    "needs_human": true,
+    "escalation_id": "1ebe6528-b9d0-4dd9-8857-3ace47d68956"
+  },
+  "inbox_draft": {
+    "id": "01951de7-5886-41c2-a7ce-0556a787ab79",
+    "category": "how_to",
+    "summary": "How do I enable search filters on my website",
+    "reply": "Thank you for reaching out. Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting. Open Settings, then Website, then Search. Existing product search supports category, location, and custom attribute filters when those fields are enabled. Advanced semantic AI search requires a custom integration.",
+    "evidence": [
+      {
+        "title": "Configure website search and filters",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/search",
+        "relevance": 0.672,
+        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting."
+      },
+      {
+        "title": "Cancellations and refunds",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/refunds",
+        "relevance": 0.506,
+        "excerpt": "Refund eligibility depends on the payment processor and account terms."
+      },
+      {
+        "title": "Mobile website appearance",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/mobile",
+        "relevance": 0.506,
+        "excerpt": "A responsive theme can be adjusted in Design settings."
+      }
+    ],
+    "risk": "low",
+    "approvalRequired": false,
+    "knowledgeStatus": "answered",
+    "generatedAt": "2026-12-12T14:48:07.299Z",
+    "promptVersion": "inbox-draft-v1"
+  },
+  "refund_draft": {
+    "id": "b7c11d2f-a30e-4f6d-bf20-776535bed65c",
+    "category": "refund_cancellation",
+    "summary": "Please cancel my annual plan and refund the unused months",
+    "reply": "Thank you for reaching out. I understand you are asking about cancellation or a refund. Your request needs account review, so we will verify the billing status and applicable terms before confirming the outcome. Please do not share payment-card details by email.",
+    "evidence": [
+      {
+        "title": "Cancellations and refunds",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/refunds",
+        "relevance": 0.65,
+        "excerpt": "Support should not promise a refund automatically; collect the invoice and cancel the recurring charge before escalation to billing."
+      },
+      {
+        "title": "Payment gateway setup",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/payments",
+        "relevance": 0.55,
+        "excerpt": "The platform supports Stripe and PayPal gateways through the Payments settings."
+      },
+      {
+        "title": "Mobile website appearance",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/mobile",
+        "relevance": 0.55,
+        "excerpt": "Administrators can edit the mobile header, menu, colors, typography, and breakpoint behavior."
+      },
+      {
+        "title": "Configure website search and filters",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/search",
+        "relevance": 0.5,
+        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting."
+      }
+    ],
+    "risk": "high",
+    "approvalRequired": true,
+    "knowledgeStatus": "answered",
+    "generatedAt": "2026-12-12T14:48:07.806Z",
+    "promptVersion": "inbox-draft-v1"
+  },
+  "scope_initial": {
+    "project_id": "5fd935d2-7e7a-40cf-87c3-5a7b6afb404f",
+    "transcript_id": "a183784b-40cd-433a-9548-da0944cebe64",
+    "version_id": "27279722-b717-4d40-8e02-4891538c45a3",
+    "status": "pending_approval",
+    "scope": {
+      "objective": "Deliver the agreed improvements for Website Improvement Project",
+      "problem": "The client needs the stated website and payment requirements converted into testable deliverables.",
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "description": "Improve website search",
+          "source": "Meeting A chunk 1: search is not helping customers find listings quickly",
+          "status": "confirmed",
+          "priority": "must_have",
+          "feasibility": "potential_custom",
+          "acceptance_criteria": "Search returns the agreed fields and filters",
+          "evidence": [
+            "https://support.brilliantdirectories.com/support/solutions/articles/search",
+            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+          ]
+        },
+        {
+          "id": "REQ-002",
+          "description": "Add search filters",
+          "source": "Meeting A chunk 1: filters, better mobile search, and maybe ai search",
+          "status": "confirmed",
+          "priority": "must_have",
+          "feasibility": "potential_custom",
+          "acceptance_criteria": "Users can filter results by agreed attributes",
+          "evidence": [
+            "https://support.brilliantdirectories.com/support/solutions/articles/search"
+          ]
+        },
+        {
+          "id": "REQ-003",
+          "description": "Improve mobile experience",
+          "source": "Meeting A chunk 1: mobile search, and maybe ai search",
+          "status": "confirmed",
+          "priority": "must_have",
+          "feasibility": "potential_custom",
+          "acceptance_criteria": "Mobile navigation and search pass a recorded acceptance test",
+          "evidence": [
+            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+          ]
+        }
+      ],
+      "deliverables": [
+        "Improve website search",
+        "Add search filters",
+        "Improve mobile experience"
+      ],
+      "exclusions": [
+        "Work not shown in the confirmed requirements",
+        "Third-party licensing",
+        "Unapproved custom integrations"
+      ],
+      "assumptions": [
+        "Client provides timely content and access",
+        "Existing product access is available",
+        "Estimates exclude major undisclosed dependencies"
+      ],
+      "client_responsibilities": [
+        "Confirm priorities",
+        "Provide access and test data",
+        "Complete acceptance review"
+      ],
+      "open_questions": [],
+      "tasks": [
+        {
+          "name": "Custom implementation: Improve website search",
+          "low_hours": 6.0,
+          "likely_hours": 10.0,
+          "high_hours": 18.0,
+          "assumptions": "Scope, dependencies and test data are confirmed"
+        },
+        {
+          "name": "Custom implementation: Add search filters",
+          "low_hours": 6.0,
+          "likely_hours": 10.0,
+          "high_hours": 18.0,
+          "assumptions": "Scope, dependencies and test data are confirmed"
+        },
+        {
+          "name": "Custom implementation: Improve mobile experience",
+          "low_hours": 6.0,
+          "likely_hours": 10.0,
+          "high_hours": 18.0,
+          "assumptions": "Scope, dependencies and test data are confirmed"
+        }
+      ],
+      "total_likely_hours": 30.0,
+      "proposal": "Website Improvement Project: a controlled implementation with 30.0 likely engineering hours."
+    },
+    "change_report": {
+      "added": [],
+      "removed": [],
+      "modified": [],
+      "potentially_out_of_scope": []
+    }
+  },
+  "scope_followup": {
+    "project_id": "5fd935d2-7e7a-40cf-87c3-5a7b6afb404f",
+    "transcript_id": "c9a74545-3ac2-4a72-b8b6-6fc2facdb8e5",
+    "version_id": "4b039c1b-d8b1-45ca-b995-7ac762c54c68",
+    "status": "pending_approval",
+    "scope": {
+      "objective": "Deliver the agreed improvements for Website Improvement Project",
+      "problem": "The client needs the stated website and payment requirements converted into testable deliverables.",
+      "requirements": [
+        {
+          "id": "REQ-001",
+          "description": "Improve website search",
+          "source": "Meeting C - Follow-up chunk 1: search remain a requirement? client: yes, mobile search stays",
+          "status": "confirmed",
+          "priority": "must_have",
+          "feasibility": "potential_custom",
+          "acceptance_criteria": "Search returns the agreed fields and filters",
+          "evidence": [
+            "https://support.brilliantdirectories.com/support/solutions/articles/search",
+            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+          ]
+        },
+        {
+          "id": "REQ-002",
+          "description": "Add search filters",
+          "source": "Meeting C - Follow-up chunk 1: filter but remove the category filter",
+          "status": "confirmed",
+          "priority": "must_have",
+          "feasibility": "potential_custom",
+          "acceptance_criteria": "Users can filter results by agreed attributes",
+          "evidence": [
+            "https://support.brilliantdirectories.com/support/solutions/articles/search"
+          ]
+        },
+        {
+          "id": "REQ-003",
+          "description": "Improve mobile experience",
+          "source": "Meeting C - Follow-up chunk 1: mobile search remain a requirement? client: yes, mobile search stays",
+          "status": "confirmed",
+          "priority": "must_have",
+          "feasibility": "potential_custom",
+          "acceptance_criteria": "Mobile navigation and search pass a recorded acceptance test",
+          "evidence": [
+            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+          ]
+        },
+        {
+          "id": "REQ-004",
+          "description": "Confirm delivery date",
+          "source": "Meeting C - Follow-up chunk 1: launch date is moved forward to four weeks",
+          "status": "confirmed",
+          "priority": "must_have",
+          "feasibility": "needs_clarification",
+          "acceptance_criteria": "Milestone dates are confirmed by the client",
+          "evidence": []
+        }
+      ],
+      "deliverables": [
+        "Improve website search",
+        "Add search filters",
+        "Improve mobile experience",
+        "Confirm delivery date"
+      ],
+      "exclusions": [
+        "Work not shown in the confirmed requirements",
+        "Third-party licensing",
+        "Unapproved custom integrations"
+      ],
+      "assumptions": [
+        "Client provides timely content and access",
+        "Existing product access is available",
+        "Estimates exclude major undisclosed dependencies"
+      ],
+      "client_responsibilities": [
+        "Confirm priorities",
+        "Provide access and test data",
+        "Complete acceptance review"
+      ],
+      "open_questions": [
+        "Confirm delivery date"
+      ],
+      "tasks": [
+        {
+          "name": "Custom implementation: Improve website search",
+          "low_hours": 6.0,
+          "likely_hours": 10.0,
+          "high_hours": 18.0,
+          "assumptions": "Scope, dependencies and test data are confirmed"
+        },
+        {
+          "name": "Custom implementation: Add search filters",
+          "low_hours": 6.0,
+          "likely_hours": 10.0,
+          "high_hours": 18.0,
+          "assumptions": "Scope, dependencies and test data are confirmed"
+        },
+        {
+          "name": "Custom implementation: Improve mobile experience",
+          "low_hours": 6.0,
+          "likely_hours": 10.0,
+          "high_hours": 18.0,
+          "assumptions": "Scope, dependencies and test data are confirmed"
+        },
+        {
+          "name": "Investigate and clarify: Confirm delivery date",
+          "low_hours": 2.0,
+          "likely_hours": 4.0,
+          "high_hours": 8.0,
+          "assumptions": "A human or specialist must confirm feasibility"
+        }
+      ],
+      "total_likely_hours": 34.0,
+      "proposal": "Website Improvement Project: a controlled implementation with 34.0 likely engineering hours."
+    },
+    "change_report": {
+      "added": [],
+      "removed": [],
+      "modified": [],
+      "potentially_out_of_scope": []
+    }
+  }
+}

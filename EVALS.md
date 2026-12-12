@@ -48,3 +48,7 @@ No model scores are claimed. With an API key, compare at least Claude Haiku and 
 ## Reproducible local artifact
 
 Run `python run_evals.py` to create `eval_results.csv`. It records 20 local cases per task, pass/fail, local latency where applicable, and zero model cost. It does not claim external Claude scores.
+
+## Demo artifact
+
+Run `python create_demo.py` to regenerate the 9:30 narrated demonstration from live local API results. The output is `demo/AI-Tech-Consultant-Demo.mp4`.

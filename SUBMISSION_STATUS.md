@@ -12,10 +12,12 @@
 - Automated unit tests for all three tasks
 - Optional Claude adapters for Knowledge and Inbox
 - Dependency audit and health endpoints
+- Narrated screen demo video: [AI-Tech-Consultant-Demo.mp4](./demo/AI-Tech-Consultant-Demo.mp4)
+- Automated demo generation: [create_demo.py](./create_demo.py)
 
 ## Still requires human action
 
-1. Record the 10-minute demo video. Show a face for the first 30 seconds, all three services, and one failure case.
+1. Add a real 30-second face introduction to the existing 9:30 narrated [demo video](./demo/AI-Tech-Consultant-Demo.mp4). The screen portion is complete and already shows all three services and one failure case.
 2. Run real public-sitemap ingestion and preserve the ingestion report.
 3. Run real Claude model comparisons. Record model names, quality, cost and latency.
 4. Use [AI_LOG.md](./AI_LOG.md) only for the actual coding-assistant prompts and rejected answer from the student's session. It must not be fabricated.
