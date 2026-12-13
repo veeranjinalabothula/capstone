@@ -202,28 +202,89 @@ app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_methods=["*"], all
 
 
 def tokenize(text: str) -> set[str]:
-    return set(re.findall(r"[a-z0-9]+", text.lower()))
+    stop_words = {
+        "a", "an", "and", "are", "as", "at", "be", "can", "do", "does", "for",
+        "from", "how", "i", "in", "is", "it", "me", "of", "on", "or", "the",
+        "policy", "to", "what", "when", "where", "which", "who", "why", "with",
+        "you", "your",
+    }
+    tokens = set()
+    for token in re.findall(r"[a-z0-9]+", text.lower()):
+        if token in stop_words or len(token) <= 1:
+            continue
+        if token in {"cancellation", "cancellations"}:
+            token = "cancel"
+        elif token.endswith("ies") and len(token) > 4:
+            token = token[:-3] + "y"
+        elif token.endswith("s") and len(token) > 4 and not token.endswith("ss"):
+            token = token[:-1]
+        tokens.add(token)
+    return tokens
 
 
 def retriever(question: str, limit: int) -> list[dict[str, Any]]:
     query_tokens = tokenize(question)
-    matches: list[dict[str, Any]] = []
+    if not query_tokens:
+        return []
     with connect() as db:
-        rows = db.execute(
-            "SELECT id,url,title,text,image_refs FROM chunks WHERE active=1"
+        articles = db.execute(
+            "SELECT url,title,content,image_refs FROM articles WHERE active=1"
         ).fetchall()
-    for row in rows:
-        chunk_tokens = tokenize(row["text"] + " " + row["title"])
-        overlap = len(query_tokens & chunk_tokens)
-        if overlap:
-            coverage = overlap / max(len(query_tokens), 1)
+        chunks = db.execute(
+            "SELECT url,title,text FROM chunks WHERE active=1"
+        ).fetchall()
+    chunks_by_url: dict[str, list[Any]] = {}
+    for chunk in chunks:
+        chunks_by_url.setdefault(chunk["url"], []).append(chunk)
+    document_frequency: dict[str, int] = {token: 0 for token in query_tokens}
+    article_tokens: dict[str, tuple[set[str], set[str]]] = {}
+    for article in articles:
+        title_tokens = tokenize(article["title"])
+        content_tokens = tokenize(article["content"])
+        article_tokens[article["url"]] = (title_tokens, content_tokens)
+        row_tokens = title_tokens | content_tokens
+        for token in query_tokens & row_tokens:
+            document_frequency[token] += 1
+    known_tokens = {
+        token for token in query_tokens if document_frequency[token] > 0
+    }
+    if not known_tokens:
+        return []
+    token_weights = {
+        token: 1.0 + (len(articles) / (1 + document_frequency[token])) ** 0.5
+        for token in known_tokens
+    }
+    total_weight = sum(token_weights.values())
+    minimum_matches = 1 if len(query_tokens) == 1 else 2
+    matches: list[dict[str, Any]] = []
+    for article in articles:
+        title_tokens, content_tokens = article_tokens[article["url"]]
+        matched = known_tokens & (content_tokens | title_tokens)
+        if len(matched) < minimum_matches:
+            continue
+        weighted_match = sum(
+            token_weights[token] * (1.5 if token in title_tokens else 1.0)
+            for token in matched
+        )
+        title_bonus = 0.1 if known_tokens & title_tokens else 0
+        relevance = min(0.99, weighted_match / (total_weight * 1.5) + title_bonus)
+        if relevance >= 0.55:
+            ranked_chunks = []
+            for chunk in chunks_by_url.get(article["url"], []):
+                chunk_tokens = tokenize(chunk["text"])
+                chunk_match = known_tokens & chunk_tokens
+                if chunk_match:
+                    chunk_score = sum(token_weights[token] for token in chunk_match)
+                    ranked_chunks.append((chunk_score, chunk["text"]))
+            ranked_chunks.sort(key=lambda item: item[0], reverse=True)
+            evidence_text = " ".join(text for _, text in ranked_chunks[:3])
             matches.append(
                 {
-                    "title": row["title"],
-                    "url": row["url"],
-                    "text": row["text"],
-                    "images": json.loads(row["image_refs"]),
-                    "relevance": round(min(0.99, 0.45 + coverage * 0.5), 3),
+                    "title": article["title"],
+                    "url": article["url"],
+                    "text": evidence_text or article["content"][:2400],
+                    "images": json.loads(article["image_refs"]),
+                    "relevance": round(relevance, 3),
                 }
             )
     matches.sort(key=lambda item: item["relevance"], reverse=True)
@@ -257,7 +318,7 @@ async def answer_with_claude(question: str, evidence: list[dict[str, Any]]) -> s
                     "content-type": "application/json",
                 },
                 json={
-                    "model": os.getenv("ANTHROPIC_MODEL", "claude-sonnet-4-20250514"),
+                    "model": os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
                     "max_tokens": 700,
                     "messages": [{"role": "user", "content": prompt}],
                 },
@@ -425,7 +486,8 @@ def run_ingestion() -> dict[str, Any]:
             with connect() as db:
                 existing_urls = {row["url"] for row in db.execute("SELECT url FROM articles").fetchall()}
             new_urls = {url for url, _ in pages}
-            removed = existing_urls - new_urls
+            seed_urls = {article["url"] for article in SEED_ARTICLES}
+            removed = existing_urls - new_urls - seed_urls
             for url in removed:
                 if url.startswith("https://support"):
                     with connect() as db:

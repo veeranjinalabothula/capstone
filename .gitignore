@@ -1,8 +1,37 @@
+# Python
 __pycache__/
 *.py[cod]
-.env
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 .venv/
+venv/
+env/
+build/
+*.egg-info/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Node.js
 node_modules/
 dist/
-*.db
-.pytest_cache/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# Local secrets
+.env
+.env.*
+!.env.example
+
+# Incomplete generated evaluation output
+model_comparison_results.json.partial
+
+# Operating system files
+.DS_Store
+Thumbs.db

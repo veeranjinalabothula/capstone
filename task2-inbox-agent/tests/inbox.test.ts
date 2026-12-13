@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
+import { classify } from "../src/classifier.js";
 
 test("seed email file contains at least 50 cases", async () => {
   const emails = await import("../data/emails.json", { with: { type: "json" } });
@@ -14,12 +15,16 @@ test("email categories cover all required categories", async () => {
   }
 });
 
-test("run 20 category and safety evaluation checks", async () => {
+test("classifies the 20-case evaluation set against expected categories", async () => {
   const emails = await import("../data/emails.json", { with: { type: "json" } });
   const cases = emails.default.slice(0, 20);
+  let correct = 0;
   for (const item of cases as Array<{ category: string; email: string }>) {
-    assert.ok(item.category.length > 0);
     assert.ok(item.email.trim().length >= 3);
+    if (classify(item.email).category === item.category) {
+      correct += 1;
+    }
   }
   assert.equal(cases.length, 20);
+  assert.ok(correct >= 18, `Expected at least 18/20 correct, got ${correct}`);
 });

@@ -1,0 +1,41 @@
+{
+  "source_sitemap": "https://support.brilliantdirectories.com/support/sitemap.xml",
+  "job_id": "4722d97d-ad00-4aaf-baac-1c44e8415241",
+  "started_at": "2026-12-12T15:34:18.240234+00:00",
+  "finished_at": "2026-12-13T03:01:56.625573+00:00",
+  "initial_ingestion_report": {
+    "added": 1713,
+    "updated": 0,
+    "removed": 4,
+    "failed": 6
+  },
+  "retry_reconciliation": {
+    "retry_attempts": 6,
+    "recovered_after_retry": 5,
+    "permanently_unavailable": [
+      "https://support.brilliantdirectories.com/support/solutions/articles/12000030833-800-essential-business-categories"
+    ],
+    "unavailable_response": "HTTP 404",
+    "related_folder_page": {
+      "title": "Essential Business Categories | Brilliant Directories Documentation | BD Support",
+      "url": "https://support.brilliantdirectories.com/support/solutions/folders/12000014569",
+      "http_status": 200,
+      "note": "The folder page contains only placeholder text ('Watch this space for articles regarding') and does not provide equivalent article content."
+    }
+  },
+  "publisher_recheck": {
+    "checked_on": "2026-12-13",
+    "current_sitemap_entries": 1719,
+    "unavailable_url_still_listed": true,
+    "article_response": "HTTP 404",
+    "active_local_article_row": false,
+    "note": "The source publisher still lists the unavailable article. The project does not index the broken URL; restoring or redirecting it requires publisher-side access."
+  },
+  "final_counts": {
+    "sitemap_entries": 1719,
+    "saved_active_sitemap_articles": 1718,
+    "unavailable_sitemap_entries": 1,
+    "active_article_rows_including_curated_seeds": 1722,
+    "curated_seed_articles": 4
+  }
+}

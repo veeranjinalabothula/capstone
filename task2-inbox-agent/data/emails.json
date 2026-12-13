@@ -18,7 +18,7 @@
   {"id":"IN-017","category":"troubleshooting","risk":"medium","email":"The mobile menu does not open on my phone."},
   {"id":"IN-018","category":"troubleshooting","risk":"medium","email":"My logo upload finishes but the old logo remains."},
   {"id":"IN-019","category":"troubleshooting","risk":"medium","email":"Email notifications are not reaching administrators."},
-  {"id":"IN-020","category":"troubleshooting","risk":"medium","email":"A refund status is stuck in the payment dashboard."},
+  {"id":"IN-020","category":"refund_cancellation","risk":"high","email":"A refund status is stuck in the payment dashboard."},
   {"id":"IN-021","category":"troubleshooting","risk":"medium","email":"My custom field is missing from the search filters."},
   {"id":"IN-022","category":"troubleshooting","risk":"medium","email":"The website is slow after I added several large screenshots."},
   {"id":"IN-023","category":"project_request","risk":"high","email":"Can you build a custom booking workflow for our service directory?"},

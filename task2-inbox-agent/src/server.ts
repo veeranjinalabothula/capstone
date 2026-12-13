@@ -3,24 +3,12 @@ import { z } from "zod";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { categorySchema, classify, type Category, type Risk } from "./classifier.js";
 
 const app = express();
 app.use(express.json({ limit: "1mb" }));
 
 const knowledgeUrl = process.env.KNOWLEDGE_URL ?? "http://127.0.0.1:8001";
-
-const categorySchema = z.enum([
-  "how_to",
-  "troubleshooting",
-  "project_request",
-  "refund_cancellation",
-  "complaint",
-  "quote_request",
-  "follow_up",
-]);
-
-type Category = z.infer<typeof categorySchema>;
-type Risk = "low" | "medium" | "high";
 
 const draftRequestSchema = z.object({
   email: z.string().trim().min(3).max(20_000),
@@ -68,29 +56,6 @@ const drafts = new Map<string, Draft>();
 const feedback: Array<Record<string, unknown>> = [];
 const categoryStats = new Map<Category, { consecutive: number; total: number }>();
 const autonomous = new Set<Category>();
-
-function classify(email: string): { category: Category; risk: Risk } {
-  const text = email.toLowerCase();
-  if (/refund|cancel|chargeback|money back|subscription/.test(text)) {
-    return { category: "refund_cancellation", risk: "high" };
-  }
-  if (/complaint|broken|unacceptable|outage|angry|escalate/.test(text)) {
-    return { category: "complaint", risk: "high" };
-  }
-  if (/quote|price|pricing|cost|estimate|budget/.test(text)) {
-    return { category: "quote_request", risk: "high" };
-  }
-  if (/build|develop|custom|feature|project|integration/.test(text)) {
-    return { category: "project_request", risk: "high" };
-  }
-  if (/not working|error|issue|problem|stopped|failed|login|payment/.test(text)) {
-    return { category: "troubleshooting", risk: "medium" };
-  }
-  if (/follow up|follow-up|previous|status|update|received/.test(text)) {
-    return { category: "follow_up", risk: "low" };
-  }
-  return { category: "how_to", risk: "low" };
-}
 
 async function queryKnowledge(question: string): Promise<KnowledgeResponse> {
   const controller = new AbortController();
@@ -161,7 +126,7 @@ async function generateReplyWithClaude(
         "content-type": "application/json",
       },
       body: JSON.stringify({
-        model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-4-20250514",
+        model: process.env.ANTHROPIC_MODEL ?? "claude-sonnet-5-5",
         max_tokens: 700,
         messages: [{ role: "user", content: prompt }],
       }),

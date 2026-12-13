@@ -6,7 +6,9 @@
     "dev": "tsx watch src/server.ts",
     "start": "tsx src/server.ts",
     "build": "tsc --noEmit",
-    "test": "tsx --test tests/*.test.ts"
+    "test": "tsx --test tests/*.test.ts",
+    "eval": "tsx src/evaluate.ts",
+    "compare-model": "tsx src/compare-model.ts"
   },
   "dependencies": {
     "express": "^5.1.0",

@@ -1,9 +1,9 @@
 {
   "knowledge_health": {
     "status": "ok",
-    "articles": 4,
-    "open_escalations": 2,
-    "time": "2026-12-12T14:48:05.642952+00:00"
+    "articles": 1722,
+    "open_escalations": 4,
+    "time": "2026-12-13T03:08:38.722463+00:00"
   },
   "knowledge_query": {
     "answer": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting. Open Settings, then Website, then Search. Existing product search supports category, location, and custom attribute filters when those fields are enabled. Advanced semantic AI search requires a custom integration.",
@@ -12,17 +12,81 @@
       {
         "title": "Configure website search and filters",
         "url": "https://support.brilliantdirectories.com/support/solutions/articles/search",
-        "relevance": 0.7,
-        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting."
+        "relevance": 0.977,
+        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting. Existing product search supports category, location, and custom attribute filters when those fields are enabled. Open Settings, then Website, then Search."
+      },
+      {
+        "title": "My Members Search Members \u00bb Search Filters",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000103849-my-members-search-members-search-filters",
+        "relevance": 0.977,
+        "excerpt": "com/support/solutions/articles/12000103849 The search filters enable refining the results based on specific criteria, helping to locate members efficiently. Find Duplicates The Find Duplicates filter enables the administrator to locate members based on selected fields. My Members Search Members \u00bb Search Filters Link: https://support."
+      },
+      {
+        "title": "Filter by Star Rating",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000056774-filter-by-star-rating",
+        "relevance": 0.892,
+        "excerpt": "How To Get This Add-On Websites with the VIP Add-Ons Club automatically have this add-on available: Join The VIP Add-Ons Club Purchase Individually: Filter By Star Rating Add-On Enabling the Add-On In Settings - Design Settings, click on General and expand \" Search Results Pages\": Enable the Display Star Rating Filter option: Star Rating Filter In the search results, there\u2019s a dropdown filter that lets users select a star rating to filter members based on their reviews rating: Star Filter Text Labels The text for the filter can be edited through text labels: Star Rating (Best) Star Rating (Best) Star Rating (Worst) com/support/solutions/articles/12000056774 Overview The Filter by Search Results add-on will allow the website visitors to perform a search of the members who have only a specific overall star rating. When a visitor performs a member search on the website, they can use this additional filter to only display members with an overall rating of, for example, 4 or more stars."
       }
     ],
     "images": [
       {
         "url": "/images/search-settings.png",
         "description": "Screenshot showing the Search section with searchable fields and filter controls"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12181027305/original/XY7WGw_wpMFVHEPa4LLVUGKWtLLCcboCSg.png?1782399899",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12159606186/original/sKvbDXwJXk4jhYas8wMKs8Q2Znuha_mFeg.png?1744129396",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12181027711/original/COpY1vwupUxbLgwtCBCzfdY4PicHpYdJig.png?1782400254",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12156093752/original/o4191XbtxiYKRX0tyVAFZemt840bIRJ6QA.png?1738083576",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12156093872/original/SBPuo35yCTAdfjsURNtEsW3r72FVm8aHeQ.png?1738083676",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12091953517/original/dkFHiOLXiLG78HUZMuUCpXAtqafTbciv4Q.png?1619650512",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12091953553/original/bGtziBe1s-TWqPs5n2d2Wh7FwA8SWOyOiA.png?1619650622",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12157207420/original/ldUfBJPthMCZ-kuzGPh5h3oV6EKIC0hy3g.png?1739985939",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12157207505/original/7kyzkHZ9d6iGSfpFDAi5-BKGAFMIxPdzag.png?1739986013",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12157209514/original/skwSs61nJFtUZitiyim9vnvFrAK3QabGNw.png?1739988113",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12157209516/original/1eWlXTcoMlPZy3E2JIs9q2IpBhk2dtZyeQ.png?1739988124",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12157209520/original/mqhorFwcA115uKVB4c7rezV_3tTxqKbjeA.png?1739988134",
+        "description": "Article screenshot"
+      },
+      {
+        "url": "https://s3.amazonaws.com/cdn.freshdesk.com/data/helpdesk/attachments/production/12157209523/original/OeXbuVtBUKPxFAvUMlZRN3ihxz4doOgqWQ.png?1739988139",
+        "description": "Article screenshot"
       }
     ],
-    "confidence": 0.7,
+    "confidence": 0.977,
     "needs_human": false,
     "escalation_id": null
   },
@@ -33,80 +97,74 @@
     "images": [],
     "confidence": 0.0,
     "needs_human": true,
-    "escalation_id": "1ebe6528-b9d0-4dd9-8857-3ace47d68956"
+    "escalation_id": "f72e93c2-55dc-4fcd-aa14-b18b27e52a03"
   },
   "inbox_draft": {
-    "id": "01951de7-5886-41c2-a7ce-0556a787ab79",
+    "id": "13c20907-133d-4c2d-b623-22b38af7fb7d",
     "category": "how_to",
     "summary": "How do I enable search filters on my website",
-    "reply": "Thank you for reaching out. Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting. Open Settings, then Website, then Search. Existing product search supports category, location, and custom attribute filters when those fields are enabled. Advanced semantic AI search requires a custom integration.",
+    "reply": "Thank you for reaching out. My Members Search Members \u00bb Search Filters Link: https://support.brilliantdirectories.com/support/solutions/articles/12000103849 The search filters enable refining the results based on specific criteria, helping to locate members efficiently. Search Filters There are 23 different search filters, 1. Search by Name, ID, URL, or Token Allows searching for a member using their name, unique ID, profile URL, or token. 2. Membership Plan Filters members based on their assigned membership plans. 3. Top-Level Category Enables filtering by the primary category assigned to a member. 4. Joined Date Range Filters members based on the date they joined the platform. 5. Search by Email Address Allows locating a member by their registered email address. 6. Account Status Filters members based on their account status, such as active, inactive, or on hold. 7. Sub-Category Selection Allows refining searches further by selecting a sub-category relevant to a member. 8. Login Date Range Filters members based on their last login activity within a specified date range. 9. Verified Status Filters members based on whether they have been verified on the platform. 10. Transaction Types Filters members based on their payment history, such as No Transactions, Paid, Stopped / Cancelled, Past Due, Refunded, Upcoming, Credits Available. (Includes filter for members with available credits ) 11. Sub-Sub Category Allows for further refinement by selecting a sub-sub category for the member. 12. Joined Via Filters members based on how they registered, such as Admin, API, Import CSV, Business Data Import, Self Signup, Self Signup Via Facebook, Self Signup Via Google, and Self Signup Via Claim Listing. 13. Search by Location Filters members based on their geographic location. 14. Member Type Filters results by member type, such as individual or company. 15. Forms Submitted Filters members based on the forms they have completed and submitted. 16. Forms Not Submitted Filters members based on the forms they have not yet submitted. 17. Profile Status Filter (Complete or Incomplete; only available if the Require Complete Profiles setting is turned on) 18. Find Duplicates The Find Duplicates filter enables the administrator to locate members based on selected fields. If multiple options are chosen, the filter will seek duplicates across all selected criteria. 19. Choose Sales Rep. Name This dropdown will display all the sales representatives that are added to members of the website. Available with the Sales Representative Tracking advanced setting. 20. User IP Country Filters members based on the country associated with their IP address. 21. User IP Allows searching members based on their last recorded IP address. 22. Member Tags Filters members using custom tags assigned to them. (Available with the Member Tags & Tag Groups Add-on) 23. Profile Images The Profile Images Filter has two options: Image Exist : Shows members who have the selected image(s) in the filter. Image Missing : Shows members who are missing the selected image(s). Profile Photo Image: Filters members based on whether they have uploaded a profile picture. This option is typically relevant for individual listings. Company Logo Image: Filters members based on whether they have uploaded a company logo. This option is relevant for company listings. Profile Cover Image: Filters members who have uploaded a cover image for their profile. Cover images help personalize a profile and enhance its visual appeal. Important This is an \"AND\" search, meaning if all three image types ( Profile, Logo, and Cover Image ) are selected, the system will look for members who have all three images. Only members meeting all three criteria will appear in the search results. Searching by Multiple Member IDs The Member Name, ID, or URL filter allows to search for multiple member IDs simultaneously. To do this, add a # to the search query, followed by a comma-separated list of member IDs. (see screenshot) Example: #44871,44866,44858 Note: This field has a character limit. If the search exceeds the limit, no results will be displayed. In that case, try reducing the number of IDs in the search. Location Search and Multi-Location Add-On If the Multi-Location Add-On is active on the site, an additional checkbox option called Include Service Areas will appear. If Service Areas are excluded, only the members who added the specified location to their contact details form will appear. If Service Areas are included, members who added the specified location to their contact details form and those who added the specified location to their service areas will appear. Multi-Option Filters All dropdown filters on the Search Members page support selecting multiple options. Simply select the desired values within a filter to include them in the search results.",
     "evidence": [
+      {
+        "title": "My Members Search Members \u00bb Search Filters",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000103849-my-members-search-members-search-filters",
+        "relevance": 0.971,
+        "excerpt": "com/support/solutions/articles/12000103849 The search filters enable refining the results based on specific criteria, helping to locate members efficiently. My Members Search Members \u00bb Search Filters Link: https://support. Find Duplicates The Find Duplicates filter enables the administrator to locate members based on selected fields."
+      },
+      {
+        "title": "How to Add a Website Blog Article",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000009994-how-to-add-a-website-blog-article",
+        "relevance": 0.818,
+        "excerpt": "In the admin, go to My Members \u00bb Search Members , find the member, open the row's Actions menu and click Login as Member . Filter by Status: Published, Draft or Expired. Filter by Keyword: Enter a desired keyword to display all blog articles that contain it."
+      },
       {
         "title": "Configure website search and filters",
         "url": "https://support.brilliantdirectories.com/support/solutions/articles/search",
-        "relevance": 0.672,
-        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting."
+        "relevance": 0.808,
+        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting. Existing product search supports category, location, and custom attribute filters when those fields are enabled. Open Settings, then Website, then Search."
       },
       {
-        "title": "Cancellations and refunds",
-        "url": "https://support.brilliantdirectories.com/support/solutions/articles/refunds",
-        "relevance": 0.506,
-        "excerpt": "Refund eligibility depends on the payment processor and account terms."
+        "title": "My Members \u00bb Search Members \u00bb Members Table",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000103850-my-members-search-members-members-table",
+        "relevance": 0.738,
+        "excerpt": "The table will vary its content based on the search parameters used in the search filters. My Members \u00bb Search Members \u00bb Members Table Link: https://support. The following article describes each option available in this menu: My Members \u00bb Search Members \u00bb Actions Dropdown 4."
       },
       {
-        "title": "Mobile website appearance",
-        "url": "https://support.brilliantdirectories.com/support/solutions/articles/mobile",
-        "relevance": 0.506,
-        "excerpt": "A responsive theme can be adjusted in Design settings."
+        "title": "Filter by Star Rating",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/12000056774-filter-by-star-rating",
+        "relevance": 0.702,
+        "excerpt": "How To Get This Add-On Websites with the VIP Add-Ons Club automatically have this add-on available: Join The VIP Add-Ons Club Purchase Individually: Filter By Star Rating Add-On Enabling the Add-On In Settings - Design Settings, click on General and expand \" Search Results Pages\": Enable the Display Star Rating Filter option: Star Rating Filter In the search results, there\u2019s a dropdown filter that lets users select a star rating to filter members based on their reviews rating: Star Filter Text Labels The text for the filter can be edited through text labels: Star Rating (Best) Star Rating (Best) Star Rating (Worst) com/support/solutions/articles/12000056774 Overview The Filter by Search Results add-on will allow the website visitors to perform a search of the members who have only a specific overall star rating. When a visitor performs a member search on the website, they can use this additional filter to only display members with an overall rating of, for example, 4 or more stars."
       }
     ],
     "risk": "low",
     "approvalRequired": false,
     "knowledgeStatus": "answered",
-    "generatedAt": "2026-12-12T14:48:07.299Z",
+    "generatedAt": "2026-12-13T03:08:44.189Z",
     "promptVersion": "inbox-draft-v1"
   },
   "refund_draft": {
-    "id": "b7c11d2f-a30e-4f6d-bf20-776535bed65c",
+    "id": "0c846c68-7e48-4a64-893d-52d73677f9b3",
     "category": "refund_cancellation",
     "summary": "Please cancel my annual plan and refund the unused months",
     "reply": "Thank you for reaching out. I understand you are asking about cancellation or a refund. Your request needs account review, so we will verify the billing status and applicable terms before confirming the outcome. Please do not share payment-card details by email.",
     "evidence": [
       {
-        "title": "Cancellations and refunds",
-        "url": "https://support.brilliantdirectories.com/support/solutions/articles/refunds",
-        "relevance": 0.65,
-        "excerpt": "Support should not promise a refund automatically; collect the invoice and cancel the recurring charge before escalation to billing."
-      },
-      {
-        "title": "Payment gateway setup",
-        "url": "https://support.brilliantdirectories.com/support/solutions/articles/payments",
-        "relevance": 0.55,
-        "excerpt": "The platform supports Stripe and PayPal gateways through the Payments settings."
-      },
-      {
-        "title": "Mobile website appearance",
-        "url": "https://support.brilliantdirectories.com/support/solutions/articles/mobile",
-        "relevance": 0.55,
-        "excerpt": "Administrators can edit the mobile header, menu, colors, typography, and breakpoint behavior."
-      },
-      {
-        "title": "Configure website search and filters",
-        "url": "https://support.brilliantdirectories.com/support/solutions/articles/search",
-        "relevance": 0.5,
-        "excerpt": "Search settings allow an administrator to enable search filters, choose searchable fields, and configure result sorting."
+        "title": "How Do I Cancel Payment Subscriptions - Orders",
+        "url": "https://support.brilliantdirectories.com/support/solutions/articles/5000567728-how-do-i-cancel-payment-subscriptions-orders",
+        "relevance": 0.591,
+        "excerpt": "To refund a payment instead, open the same Actions menu on a paid invoice and click Refund Payment : Recording a Reason for Cancelling Both End Subscription windows include a Reason for cancelling box, so the admin team can keep a record of why each subscription was ended (for example, \"Member asked to cancel by phone\" or \"Switched to an annual plan\"). How Do I Cancel Payment Subscriptions - Orders Link: https://support. com/support/solutions/articles/5000567728 An admin can end (cancel) a member's subscription from three places in the admin area."
       }
     ],
     "risk": "high",
     "approvalRequired": true,
     "knowledgeStatus": "answered",
-    "generatedAt": "2026-12-12T14:48:07.806Z",
+    "generatedAt": "2026-12-13T03:08:45.946Z",
     "promptVersion": "inbox-draft-v1"
   },
   "scope_initial": {
-    "project_id": "5fd935d2-7e7a-40cf-87c3-5a7b6afb404f",
-    "transcript_id": "a183784b-40cd-433a-9548-da0944cebe64",
-    "version_id": "27279722-b717-4d40-8e02-4891538c45a3",
+    "project_id": "7fa679f4-e0fd-4d2e-9986-4ff57268aea8",
+    "transcript_id": "eea8a843-f3b5-4370-9e67-0cf530b99226",
+    "version_id": "9266f466-8236-4a2e-bbdb-d9978f95081b",
     "status": "pending_approval",
     "scope": {
       "objective": "Deliver the agreed improvements for Website Improvement Project",
@@ -118,11 +176,12 @@
           "source": "Meeting A chunk 1: search is not helping customers find listings quickly",
           "status": "confirmed",
           "priority": "must_have",
-          "feasibility": "potential_custom",
+          "feasibility": "existing_configuration",
           "acceptance_criteria": "Search returns the agreed fields and filters",
           "evidence": [
-            "https://support.brilliantdirectories.com/support/solutions/articles/search",
-            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000089580-how-to-preselect-a-top-level-category-homepage-search-box",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000105576-admin-universal-search",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000108127-api-reference-universal-search-cache"
           ]
         },
         {
@@ -134,7 +193,9 @@
           "feasibility": "potential_custom",
           "acceptance_criteria": "Users can filter results by agreed attributes",
           "evidence": [
-            "https://support.brilliantdirectories.com/support/solutions/articles/search"
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000103849-my-members-search-members-search-filters",
+            "https://support.brilliantdirectories.com/support/solutions/folders/12000014595",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000056774-filter-by-star-rating"
           ]
         },
         {
@@ -146,7 +207,9 @@
           "feasibility": "potential_custom",
           "acceptance_criteria": "Mobile navigation and search pass a recorded acceptance test",
           "evidence": [
-            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000047142-webpage-builder-page-details-tab-page-options-tab",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000050711-everything-about-froala-wysiwyg-text-editor",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000106650-front-end-optimization-lazyload-iframe-embeds"
           ]
         }
       ],
@@ -173,11 +236,11 @@
       "open_questions": [],
       "tasks": [
         {
-          "name": "Custom implementation: Improve website search",
-          "low_hours": 6.0,
-          "likely_hours": 10.0,
-          "high_hours": 18.0,
-          "assumptions": "Scope, dependencies and test data are confirmed"
+          "name": "Configure: Improve website search",
+          "low_hours": 1.0,
+          "likely_hours": 2.0,
+          "high_hours": 4.0,
+          "assumptions": "Existing setting is available and client content is ready"
         },
         {
           "name": "Custom implementation: Add search filters",
@@ -194,8 +257,8 @@
           "assumptions": "Scope, dependencies and test data are confirmed"
         }
       ],
-      "total_likely_hours": 30.0,
-      "proposal": "Website Improvement Project: a controlled implementation with 30.0 likely engineering hours."
+      "total_likely_hours": 22.0,
+      "proposal": "Website Improvement Project: a controlled implementation with 22.0 likely engineering hours."
     },
     "change_report": {
       "added": [],
@@ -205,9 +268,9 @@
     }
   },
   "scope_followup": {
-    "project_id": "5fd935d2-7e7a-40cf-87c3-5a7b6afb404f",
-    "transcript_id": "c9a74545-3ac2-4a72-b8b6-6fc2facdb8e5",
-    "version_id": "4b039c1b-d8b1-45ca-b995-7ac762c54c68",
+    "project_id": "7fa679f4-e0fd-4d2e-9986-4ff57268aea8",
+    "transcript_id": "638fff48-853d-4a6f-832a-d26f1726a36f",
+    "version_id": "8e686bc2-18fd-4f91-a034-161067ddd78a",
     "status": "pending_approval",
     "scope": {
       "objective": "Deliver the agreed improvements for Website Improvement Project",
@@ -219,11 +282,12 @@
           "source": "Meeting C - Follow-up chunk 1: search remain a requirement? client: yes, mobile search stays",
           "status": "confirmed",
           "priority": "must_have",
-          "feasibility": "potential_custom",
+          "feasibility": "existing_configuration",
           "acceptance_criteria": "Search returns the agreed fields and filters",
           "evidence": [
-            "https://support.brilliantdirectories.com/support/solutions/articles/search",
-            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000089580-how-to-preselect-a-top-level-category-homepage-search-box",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000105576-admin-universal-search",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000108127-api-reference-universal-search-cache"
           ]
         },
         {
@@ -235,7 +299,9 @@
           "feasibility": "potential_custom",
           "acceptance_criteria": "Users can filter results by agreed attributes",
           "evidence": [
-            "https://support.brilliantdirectories.com/support/solutions/articles/search"
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000103849-my-members-search-members-search-filters",
+            "https://support.brilliantdirectories.com/support/solutions/folders/12000014595",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000056774-filter-by-star-rating"
           ]
         },
         {
@@ -247,7 +313,9 @@
           "feasibility": "potential_custom",
           "acceptance_criteria": "Mobile navigation and search pass a recorded acceptance test",
           "evidence": [
-            "https://support.brilliantdirectories.com/support/solutions/articles/mobile"
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000047142-webpage-builder-page-details-tab-page-options-tab",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000050711-everything-about-froala-wysiwyg-text-editor",
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000106650-front-end-optimization-lazyload-iframe-embeds"
           ]
         },
         {
@@ -256,9 +324,11 @@
           "source": "Meeting C - Follow-up chunk 1: launch date is moved forward to four weeks",
           "status": "confirmed",
           "priority": "must_have",
-          "feasibility": "needs_clarification",
+          "feasibility": "existing_feature_limit",
           "acceptance_criteria": "Milestone dates are confirmed by the client",
-          "evidence": []
+          "evidence": [
+            "https://support.brilliantdirectories.com/support/solutions/articles/12000109013-encrypt-member-passwords-dashboard-installer"
+          ]
         }
       ],
       "deliverables": [
@@ -282,16 +352,14 @@
         "Provide access and test data",
         "Complete acceptance review"
       ],
-      "open_questions": [
-        "Confirm delivery date"
-      ],
+      "open_questions": [],
       "tasks": [
         {
-          "name": "Custom implementation: Improve website search",
-          "low_hours": 6.0,
-          "likely_hours": 10.0,
-          "high_hours": 18.0,
-          "assumptions": "Scope, dependencies and test data are confirmed"
+          "name": "Configure: Improve website search",
+          "low_hours": 1.0,
+          "likely_hours": 2.0,
+          "high_hours": 4.0,
+          "assumptions": "Existing setting is available and client content is ready"
         },
         {
           "name": "Custom implementation: Add search filters",
@@ -308,15 +376,15 @@
           "assumptions": "Scope, dependencies and test data are confirmed"
         },
         {
-          "name": "Investigate and clarify: Confirm delivery date",
+          "name": "Verify and configure: Confirm delivery date",
           "low_hours": 2.0,
           "likely_hours": 4.0,
           "high_hours": 8.0,
-          "assumptions": "A human or specialist must confirm feasibility"
+          "assumptions": "Documented limitations do not require major development"
         }
       ],
-      "total_likely_hours": 34.0,
-      "proposal": "Website Improvement Project: a controlled implementation with 34.0 likely engineering hours."
+      "total_likely_hours": 26.0,
+      "proposal": "Website Improvement Project: a controlled implementation with 26.0 likely engineering hours."
     },
     "change_report": {
       "added": [],

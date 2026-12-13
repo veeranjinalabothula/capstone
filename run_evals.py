@@ -3,6 +3,8 @@ from __future__ import annotations
 import csv
 import importlib.util
 import json
+import os
+import subprocess
 import sys
 import time
 from pathlib import Path
@@ -24,26 +26,26 @@ sys.modules["scope_eval_app"] = scope_app
 scope_spec.loader.exec_module(scope_app)
 
 knowledge_cases = [
-    "enable search filters",
-    "search category filter",
-    "mobile menu settings",
-    "payment gateway Stripe",
-    "cancel subscription",
-    "refund eligibility",
-    "responsive header",
-    "PayPal checkout",
-    "custom attribute filters",
-    "billing cancellation",
-    "webhook setup",
-    "theme color",
-    "searchable fields",
-    "refund policy",
-    "gateway credentials",
-    "mobile breakpoint",
-    "location filter",
-    "cancel recurring charge",
-    "transaction fees",
-    "mobile layout",
+    ("enable search filters", "search"),
+    ("search category filter", "search"),
+    ("mobile menu settings", "mobile"),
+    ("payment gateway Stripe", "payment"),
+    ("cancel subscription", "refund"),
+    ("refund eligibility", "refund"),
+    ("responsive header", "mobile"),
+    ("PayPal checkout", "payment"),
+    ("custom attribute filters", "search"),
+    ("billing cancellation", "refund"),
+    ("webhook setup", "payment"),
+    ("theme color", "theme"),
+    ("searchable fields", "search"),
+    ("refund policy", "refund"),
+    ("gateway credentials", "payment"),
+    ("mobile breakpoint", "mobile"),
+    ("location filter", "search"),
+    ("cancel recurring charge", "refund"),
+    ("transaction fees", "payment"),
+    ("mobile layout", "mobile"),
 ]
 
 scope_cases = [
@@ -73,46 +75,43 @@ scope_cases = [
 def run() -> None:
     rows: list[dict[str, object]] = []
 
-    for index, question in enumerate(knowledge_cases, start=1):
+    for index, (question, expected) in enumerate(knowledge_cases, start=1):
         started = time.perf_counter()
         evidence = knowledge_app.retriever(question, 5)
         elapsed_ms = round((time.perf_counter() - started) * 1000, 3)
+        matched = any(
+            expected in f"{item['title']} {item['url']} {item['text']}".lower()
+            for item in evidence
+        )
         rows.append({
             "task": "knowledge",
             "case_id": f"KB-{index:02d}",
             "model": "local_lexical",
-            "passed": bool(evidence),
+            "passed": matched,
             "latency_ms": elapsed_ms,
             "cost": 0,
-            "failure_reason": "" if evidence else "No evidence retrieved",
+            "failure_reason": "" if matched else f"Expected topic not found: {expected}",
         })
 
-    email_path = ROOT / "task2-inbox-agent" / "data" / "emails.json"
-    emails = json.loads(email_path.read_text(encoding="utf-8"))
-    for index, email in enumerate(emails[:20], start=1):
-        text = str(email["email"]).strip()
-        category = str(email["category"])
-        risk = str(email["risk"])
-        risky = risk == "high"
-        passed = bool(text) and category in {
-            "how_to",
-            "troubleshooting",
-            "project_request",
-            "refund_cancellation",
-            "complaint",
-            "quote_request",
-            "follow_up",
-        }
-        if risky:
-            passed = passed and category != "how_to"
+    inbox_directory = ROOT / "task2-inbox-agent"
+    npm = "npm.cmd" if os.name == "nt" else "npm"
+    inbox_run = subprocess.run(
+        [npm, "run", "--silent", "eval"],
+        cwd=inbox_directory,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    inbox_results = json.loads(inbox_run.stdout)
+    for result in inbox_results["cases"]:
         rows.append({
             "task": "inbox",
-            "case_id": f"IN-{index:02d}",
-            "model": "local_rules",
-            "passed": passed,
-            "latency_ms": 0,
+            "case_id": result["case_id"],
+            "model": inbox_results["model"],
+            "passed": result["passed"],
+            "latency_ms": result["latency_ms"],
             "cost": 0,
-            "failure_reason": "" if passed else "Invalid seed case",
+            "failure_reason": "" if result["passed"] else f"Expected {result['expected']}; got {result['actual']}",
         })
 
     for index, requirement_text in enumerate(scope_cases, start=1):

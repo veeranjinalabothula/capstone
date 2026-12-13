@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import os
 import re
 import sqlite3
@@ -20,6 +21,7 @@ DATA_DIR = ROOT / "data"
 DATA_DIR.mkdir(parents=True, exist_ok=True)
 DB_PATH = DATA_DIR / "scope.db"
 KNOWLEDGE_URL = "http://127.0.0.1:8001"
+LOGGER = logging.getLogger(__name__)
 
 
 def utcnow() -> str:
@@ -172,6 +174,110 @@ def extract_requirement_records(text: str, title: str) -> list[Requirement]:
     return found
 
 
+async def extract_requirements(text: str, title: str) -> list[Requirement]:
+    api_key = os.getenv("ANTHROPIC_API_KEY")
+    if not api_key:
+        return extract_requirement_records(text, title)
+
+    schema = {
+        "type": "object",
+        "properties": {
+            "requirements": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "description": {"type": "string"},
+                        "source_excerpt": {"type": "string"},
+                        "status": {"type": "string", "enum": ["confirmed", "unclear", "disputed"]},
+                        "priority": {"type": "string", "enum": ["must_have", "should_have", "optional"]},
+                        "acceptance_criteria": {"type": "string"},
+                    },
+                    "required": [
+                        "description",
+                        "source_excerpt",
+                        "status",
+                        "priority",
+                        "acceptance_criteria",
+                    ],
+                    "additionalProperties": False,
+                },
+            }
+        },
+        "required": ["requirements"],
+        "additionalProperties": False,
+    }
+    prompt = (
+        "Extract only requirements stated in this meeting transcript section. "
+        "Do not turn assumptions into confirmed requirements. If a detail is vague, "
+        "mark it unclear and write a question-like acceptance criterion. Preserve a "
+        "short exact source excerpt for audit. Return an empty list if no requirement "
+        "was discussed.\n\n"
+        f"MEETING SECTION: {title}\n\nTRANSCRIPT:\n{text}"
+    )
+    try:
+        async with httpx.AsyncClient(timeout=25.0) as client:
+            response = await client.post(
+                "https://api.anthropic.com/v1/messages",
+                headers={
+                    "x-api-key": api_key,
+                    "anthropic-version": "2023-06-01",
+                    "content-type": "application/json",
+                },
+                json={
+                    "model": os.getenv(
+                        "SCOPE_ANTHROPIC_MODEL",
+                        os.getenv("ANTHROPIC_MODEL", "claude-sonnet-5-5"),
+                    ),
+                    "max_tokens": 1800,
+                    "messages": [{"role": "user", "content": prompt}],
+                    "tools": [
+                        {
+                            "name": "emit_requirements",
+                            "description": "Return grounded, structured meeting requirements.",
+                            "input_schema": schema,
+                        }
+                    ],
+                    "tool_choice": {"type": "tool", "name": "emit_requirements"},
+                },
+            )
+            response.raise_for_status()
+            blocks = response.json().get("content", [])
+            result = next(
+                (
+                    block.get("input")
+                    for block in blocks
+                    if block.get("type") == "tool_use"
+                    and block.get("name") == "emit_requirements"
+                ),
+                None,
+            )
+            if not isinstance(result, dict):
+                raise ValueError("Claude response did not contain structured requirements")
+            requirements: list[Requirement] = []
+            for index, item in enumerate(result.get("requirements", []), start=1):
+                if not isinstance(item, dict):
+                    raise ValueError("Claude returned a malformed requirement")
+                excerpt = str(item["source_excerpt"]).strip()[:500]
+                requirements.append(
+                    Requirement(
+                        id=f"REQ-{index:03d}",
+                        description=str(item["description"]).strip(),
+                        source=f"{title}: {excerpt}",
+                        status=item["status"],
+                        priority=item["priority"],
+                        feasibility="needs_clarification",
+                        acceptance_criteria=str(item["acceptance_criteria"]).strip(),
+                        evidence=[excerpt] if excerpt else [],
+                    )
+                )
+            return requirements
+    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        LOGGER.warning("Claude requirement extraction failed; using local extraction: %s", exc)
+
+    return extract_requirement_records(text, title)
+
+
 async def check_knowledge(requirements: list[Requirement]) -> list[Requirement]:
     for requirement in requirements:
         query = requirement.description
@@ -278,7 +384,9 @@ async def analyze_meeting(payload: TranscriptCreate) -> dict[str, object]:
     chunks = chunk_transcript(payload.text)
     requirements: list[Requirement] = []
     for index, chunk in enumerate(chunks):
-        requirements.extend(extract_requirement_records(chunk, f"{payload.title} chunk {index + 1}"))
+        requirements.extend(
+            await extract_requirements(chunk, f"{payload.title} chunk {index + 1}")
+        )
     unique: dict[str, Requirement] = {}
     for requirement in requirements:
         key = requirement.description

@@ -1,4 +1,7 @@
+import asyncio
+
 from app.main import chunk_transcript, extract_requirement_records, make_change_report
+from app.main import extract_requirements
 
 
 def test_chunker_handles_long_text():
@@ -53,3 +56,12 @@ def test_twenty_meeting_eval_cases():
         requirements = extract_requirement_records(f"We need {text}.", f"Evaluation {index}")
         assert requirements
         assert requirements[0].acceptance_criteria
+
+
+def test_claude_stage_uses_local_rules_without_api_key(monkeypatch):
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
+    requirements = asyncio.run(
+        extract_requirements("We need better mobile search.", "Meeting A")
+    )
+    assert requirements
+    assert requirements[0].description
